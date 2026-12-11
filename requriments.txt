@@ -1,0 +1,11 @@
+
+tensorflow==2.20.0
+numpy>=1.26.0,<2.2
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+scikit-learn
+matplotlib
+pandas
+seaborn
