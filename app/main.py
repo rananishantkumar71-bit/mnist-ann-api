@@ -9,6 +9,8 @@
 
 from fastapi import FastAPI, File, UploadFile, HTTPException
 
+from fastapi.middleware.cors import CORSMiddleware
+
 from tensorflow.keras.models import load_model
 
 from PIL import Image, UnidentifiedImageError
@@ -39,7 +41,34 @@ app = FastAPI(
 
 
 # ============================================================
-# 3. Load Trained ANN Model
+# 3. Configure CORS Middleware
+# ============================================================
+
+# Allow frontend website to communicate with this API
+
+app.add_middleware(
+
+    CORSMiddleware,
+
+    allow_origins=[
+
+        "http://127.0.0.1:5500",
+
+        "http://localhost:5500"
+
+    ],
+
+    allow_credentials=False,
+
+    allow_methods=["GET", "POST"],
+
+    allow_headers=["*"]
+
+)
+
+
+# ============================================================
+# 4. Load Trained ANN Model
 # ============================================================
 
 # Get project root directory
@@ -55,7 +84,7 @@ print("ANN Model Loaded Successfully!")
 
 
 # ============================================================
-# 4. Home Endpoint
+# 5. Home Endpoint
 # ============================================================
 
 @app.get("/")
@@ -73,7 +102,7 @@ def home():
 
 
 # ============================================================
-# 5. Health Check Endpoint
+# 6. Health Check Endpoint
 # ============================================================
 
 @app.get("/health")
@@ -90,7 +119,7 @@ def health_check():
 
 
 # ============================================================
-# 6. PREDICTION ENDPOINT 
+# 7. PREDICTION ENDPOINT
 # ============================================================
 
 @app.post("/predict")
@@ -183,7 +212,6 @@ async def predict_digit(file: UploadFile = File(...)):
         "status": "success"
 
     }
-
 
 
 # ============================================================
